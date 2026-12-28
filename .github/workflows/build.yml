@@ -22,7 +22,13 @@ jobs:
           rm -rf app/src/main/assets/model
           mv /tmp/vosk-model-small-en-us-0.15 app/src/main/assets/model
           gradle assembleDebug
+      - name: Collect APKs
+        run: |
+          mkdir -p out
+          cp "$(find . -path '*app/build/outputs/apk/debug/app-debug.apk' | head -n 1)" out/ZEN-Assistant.apk
+          cp "$(find . -path '*studio/build/outputs/apk/debug/studio-debug.apk' | head -n 1)" out/ZEN-Studio.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: zen-apk
-          path: '**/build/outputs/apk/debug/*.apk'
+          name: zen-apks
+          path: out/*.apk
+          if-no-files-found: error
